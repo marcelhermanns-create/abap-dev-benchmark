@@ -46,11 +46,14 @@ CLASS lhc_approvalrequest DEFINITION INHERITING FROM cl_abap_behavior_handler.
     METHODS markpending FOR MODIFY
       IMPORTING keys FOR ACTION ApprovalRequest~markPending RESULT result.
 
+    TYPES tt_read_keys   TYPE TABLE FOR READ IMPORT zr_prb_wf_approvalreq.
+    TYPES tt_read_result TYPE TABLE FOR READ RESULT zr_prb_wf_approvalreq.
+
     "! Sets the decision, remembers the requests for the save and returns them
     METHODS decide
-      IMPORTING i_keys            TYPE TABLE FOR READ IMPORT zr_prb_wf_approvalreq
+      IMPORTING i_keys            TYPE tt_read_keys
                 i_status          TYPE c
-      RETURNING VALUE(r_requests) TYPE TABLE FOR READ RESULT zr_prb_wf_approvalreq.
+      RETURNING VALUE(r_requests) TYPE tt_read_result.
 ENDCLASS.
 
 
