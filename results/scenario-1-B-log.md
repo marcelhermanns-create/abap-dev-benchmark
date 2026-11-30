@@ -38,3 +38,42 @@
 ## Section 2 (after blocker fix c64aa4f)
 
 - Start section 2: 1796081718 (00:35:18)
+- Installer run 3: 1796081718 - 1796081749 (31 s): pull OK (status W:
+  DDLS ZR_PRB_WF_APPROVALREQ "CAST INT1 to identical type"), all objects
+  created; ZBP_R_PRB_WF_APPROVALREQ syntax error (line 51: TYPE TABLE FOR
+  READ IMPORT inside METHODS "statement before READ not closed").
+- Fix: TYPES tt_read_keys / tt_read_result before METHODS decide.
+  Commit 0e90679, pushed with log commit acecd05 at 1796081820.
+- Installer run 4: 1796081796 - 1796081810 (14 s) - ran BEFORE the push
+  (push had failed: pull --rebase blocked by the unstaged log); no change,
+  only MANUAL_CONTENT moves (G4BA/SUSH of ZUI_PRB_WF_APPR_O4 ->
+  ZABAP_BENCH_B_MANUAL, done by the installer).
+- Installer run 5: 1796081820 - 1796081852 (32 s): 1 object pulled,
+  ATC 0 prio 1.
+- Alles aktiv: 1796081852 (INACTIVE_OBJECTS 0, syntax of all 9 source
+  objects without errors; 1 warning in ZR view, see deviations).
+- SRVB ZUI_PRB_WF_APPR_O4: published=true after the pull (no manual
+  publish needed; G4BA/SUSH moved to ZABAP_BENCH_B_MANUAL by installer).
+- Unit gruen: 1796081887 - ABAP Unit DEVC ZABAP_BENCH_B_WF: 6/6 passed.
+- Section 2 cycles: 2 pushes (fix + log), 3 installer runs (1 wasted).
+- Total: 3 pushes with source/log content, 5 installer runs.
+
+## Objects (final)
+
+| Object | Status |
+|---|---|
+| MSAG ZPRB_WF | active |
+| TABL ZPRB_WFRQ | active |
+| TABL ZPRB_WFRQ_D | active |
+| DDLS ZR_PRB_WF_APPROVALREQ | active (warning CAST INT1) |
+| DDLS ZC_PRB_WF_APPROVALREQ | active |
+| BDEF ZR_PRB_WF_APPROVALREQ | active |
+| BDEF ZC_PRB_WF_APPROVALREQ | active |
+| DDLX ZC_PRB_WF_APPROVALREQ | active |
+| SRVD ZUI_PRB_WF_APPR_O4 | active |
+| SRVB ZUI_PRB_WF_APPR_O4 | active, published |
+| CLAS ZBP_R_PRB_WF_APPROVALREQ | active |
+| CLAS ZCL_PRB_WF_REQUEST_PROC | active, 3/3 tests green |
+| CLAS ZCL_PRB_WF_DECISION_PROC | active, 3/3 tests green |
+
+Functional check 4 (flow test): not done (not part of the measurement).
