@@ -48,3 +48,22 @@ Translations: installer reports "17 translation file(s) differ - not importable 
 ## Section 2 (after blocker fix b1c0efd: packages in ZLOCAL)
 
 - Start section 2: 1796081150
+- Push 5 (79673b6, deviation 1 reverted): 1796081153
+- Installer run 5: 1796081159-1796081186 (27 s) - REPO_PULL status S, 0 warnings; ATC 0 prio 1/2; 16 unit tests passed; SU24 default written; SRVB published by the pull (no extra publish step)
+- All active: 1796081190 (inactive objects of the user: 0; DWINACTIV for *PRB*: 0)
+- Unit green: 1796081202 (ABAP Unit DEVC ZABAP_BENCH_B_XU: 16 tests, 0 failures)
+- Syntax check: ZCL_PRB_XLS_PROC, ZBP_R_PRB_XLSUPLOAD, ZCL_PRB_XLS_FILE, ZCL_PRB_XLS_INIT, ZCL_PRB_DEPL_APP_XLS clean
+- Section 2: 1 push, 1 installer run, 52 s from section start to "unit green"
+- Totals: 4 pushes with sources, 5 installer runs
+
+### Object status after run 5
+
+All 24 objects active: TABL ZPRB_XU, ZPRB_XU_D, ZPRB_XL, ZPRB_XL_D; DOMA/DTEL ZPRB_XLS_STATUS;
+MSAG ZPRB_XLS; DDLS ZI_PRB_XlsStatusVH, ZR_PRB_XlsUpload, ZR_PRB_XlsLine, ZC_PRB_XlsUpload,
+ZC_PRB_XlsLine; BDEF ZR_/ZC_PRB_XlsUpload; DDLX ZC_PRB_XlsUpload, ZC_PRB_XlsLine;
+SRVD/SRVB ZUI_PRB_XLSUPL_O4 (published); CLAS ZBP_R_PRB_XLSUPLOAD, ZCL_PRB_XLS_FILE,
+ZCL_PRB_XLS_PROC, ZCL_PRB_XLS_INIT, ZCL_PRB_DEPL_APP_XLS; ENHO ZPRB_DEPL_APP_XLS.
+
+Not checked in this section: AC4 FE preview (manual), AC5/AC6 (classrun ZCL_PRB_XLS_INIT and
+PRC run not executed - not part of the task), AC7 (installer: "5 translation file(s) differ -
+not importable here"; German texts not verified in logon language DE).
