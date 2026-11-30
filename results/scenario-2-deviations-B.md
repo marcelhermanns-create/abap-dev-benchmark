@@ -13,3 +13,7 @@
 - Field serialization for `abap.rawstring(0)` (INTTYPE `y`, DATATYPE `RSTR`) and
   `abap.int1` (INTTYPE `b`): no example in the PRC repos, taken from the abapGit format.
 - Data element label lengths: 10 / 20 / 40, heading 10.
+
+| # | Object | Before (spec) | After | Reason |
+|---|---|---|---|---|
+| 2 | CLAS `ZCL_PRB_XLS_FILE`, method `READ` | `IF condense( val = cell-a ) IS INITIAL AND ...` (4x) | `IF condense( val = cell-a ) = `` AND ...` (4x) | Syntax error on 758: "Unexpected operator IS" - a built-in function cannot be used with the predicate `IS INITIAL`. Same meaning (result of `condense` is a string). |

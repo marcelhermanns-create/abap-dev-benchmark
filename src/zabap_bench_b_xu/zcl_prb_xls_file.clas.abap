@@ -67,8 +67,8 @@ CLASS zcl_prb_xls_file IMPLEMENTATION.
 
     LOOP AT cells INTO DATA(cell).
       DATA(line_number) = sy-tabix + 1.
-      IF condense( val = cell-a ) IS INITIAL AND condense( val = cell-b ) IS INITIAL
-     AND condense( val = cell-c ) IS INITIAL AND condense( val = cell-d ) IS INITIAL.
+      IF condense( val = cell-a ) = `` AND condense( val = cell-b ) = ``
+     AND condense( val = cell-c ) = `` AND condense( val = cell-d ) = ``.
         CONTINUE.
       ENDIF.
       APPEND VALUE #( line_number        = line_number
