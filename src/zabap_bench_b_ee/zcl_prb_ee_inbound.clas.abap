@@ -129,7 +129,8 @@ CLASS zcl_prb_ee_inbound IMPLEMENTATION.
 
     lv_c36 = to_upper( i_event_id ).
     TRY.
-        r_uuid = cl_system_uuid=>convert_uuid_c36_static( lv_c36 ).
+        cl_system_uuid=>convert_uuid_c36_static( EXPORTING uuid     = lv_c36
+                                                 IMPORTING uuid_x16 = r_uuid ).
       CATCH cx_uuid_error.
         CLEAR r_uuid.
     ENDTRY.
