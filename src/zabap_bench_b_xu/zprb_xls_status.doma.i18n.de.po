@@ -1,0 +1,26 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: DOMA/ZPRB_XLS_STATUS/DDTEXT A, maxlen=60
+msgid "Excel upload: status"
+msgstr "Excel-Upload: Status"
+
+#: VALU/ZPRB_XLS_STATUS/DDTEXT 00004, maxlen=60
+msgid "Error"
+msgstr "Fehler"
+
+#: VALU/ZPRB_XLS_STATUS/DDTEXT 00001, maxlen=60
+msgid "New"
+msgstr "Neu"
+
+#: VALU/ZPRB_XLS_STATUS/DDTEXT 00003, maxlen=60
+msgid "Processing started"
+msgstr "Verarbeitung gestartet"
+
+#: VALU/ZPRB_XLS_STATUS/DDTEXT 00002, maxlen=60
+msgid "Ready for processing"
+msgstr "Bereit zur Verarbeitung"

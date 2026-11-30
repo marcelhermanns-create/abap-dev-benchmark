@@ -1,0 +1,44 @@
+@Metadata.layer: #PARTNER
+@UI.headerInfo: {
+    typeName: 'Staging Line',
+    typeNamePlural: 'Staging Lines',
+    title: { type: #STANDARD, value: 'EquipmentID' },
+    description: { type: #STANDARD, value: 'SerialNumber' }
+}
+@UI.presentationVariant: [ { sortOrder: [ { by: 'LineNumber', direction: #ASC } ] } ]
+
+annotate entity ZC_PRB_XlsLine with
+{
+  @UI.facet: [ { id: 'Line',       purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+                 label: 'Staging Line', position: 10 },
+               { id: 'Processing', purpose: #STANDARD, type: #LINEITEM_REFERENCE,
+                 label: 'Processing (ABAP-PRC)', position: 20, targetElement: '_ProcessedObject' } ]
+  @UI.hidden: true
+  LineUUID;
+
+  @UI.hidden: true
+  UploadUUID;
+
+  @EndUserText.label: 'Row'
+  @UI: { lineItem: [ { position: 10 } ], identification: [ { position: 10 } ] }
+  LineNumber;
+
+  @EndUserText.label: 'Equipment'
+  @UI: { lineItem: [ { position: 20 } ], identification: [ { position: 20 } ] }
+  EquipmentID;
+
+  @EndUserText.label: 'Category'
+  @UI: { lineItem: [ { position: 30 } ], identification: [ { position: 30 } ] }
+  EquipmentCategory;
+
+  @EndUserText.label: 'Serial Number'
+  @UI: { lineItem: [ { position: 40 } ], identification: [ { position: 40 } ] }
+  SerialNumber;
+
+  @EndUserText.label: 'Installation Location'
+  @UI: { lineItem: [ { position: 50 } ], identification: [ { position: 50 } ] }
+  InstallLocation;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

@@ -1,0 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: DTEL/ZPRB_XLS_STATUS/DDTEXT, maxlen=60
+msgid "Excel upload: status"
+msgstr "Excel-Upload: Status"
+
+#: DTEL/ZPRB_XLS_STATUS/REPTEXT, maxlen=10
+#: DTEL/ZPRB_XLS_STATUS/SCRTEXT_M, maxlen=20
+#: DTEL/ZPRB_XLS_STATUS/SCRTEXT_S, maxlen=10
+msgid "Status"
+msgstr "Status"
+
+#: DTEL/ZPRB_XLS_STATUS/SCRTEXT_L, maxlen=40
+msgid "Upload status"
+msgstr "Upload-Status"

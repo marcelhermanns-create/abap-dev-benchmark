@@ -1,0 +1,11 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZPRB_XL"
+    ],
+    "ASSOCIATED": [
+      "ZR_PRB_XLSUPLOAD",
+      "ZR_PRC_PROCESSEDOBJECTTP"
+    ]
+  }
+}

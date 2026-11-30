@@ -1,0 +1,29 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+
+define behavior for ZC_PRB_XlsUpload alias Upload
+{
+  use create;
+  use update;
+  use delete;
+
+  use action startProcessing;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _Line { with draft; }
+}
+
+define behavior for ZC_PRB_XlsLine alias Line
+{
+  use update;
+  use delete;
+
+  use association _Upload { with draft; }
+}

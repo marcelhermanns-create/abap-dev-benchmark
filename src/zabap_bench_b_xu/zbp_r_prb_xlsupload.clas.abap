@@ -1,0 +1,5 @@
+CLASS zbp_r_prb_xlsupload DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_prb_xlsupload.
+ENDCLASS.
+
+CLASS zbp_r_prb_xlsupload IMPLEMENTATION.
+ENDCLASS.

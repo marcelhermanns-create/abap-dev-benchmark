@@ -1,0 +1,89 @@
+managed implementation in class zbp_r_prb_xlsupload unique;
+strict ( 2 );
+with draft;
+
+// Upload of an XLSX file: the file is stored, its rows become staging lines.
+// Start processing registers one ABAP-PRC processed object per line (save sequence).
+define behavior for ZR_PRB_XlsUpload alias Upload
+persistent table zprb_xu
+draft table zprb_xu_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+with additional save and cleanup
+{
+  field ( numbering : managed, readonly ) UploadUUID;
+  field ( readonly ) Status, StatusCriticality, LineCount,
+                     CreatedBy, CreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) Description;
+
+  create;
+  update;
+  delete;
+
+  association _Line { create; with draft; }
+
+  // A new file replaces the staging lines of the previous one
+  determination deserialize on modify { create; field Attachment; }
+
+  // Only for an active upload in status R (ready)
+  action ( features : instance ) startProcessing result [1] $self;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  side effects
+  {
+    field Attachment affects entity _Line, field Status, field StatusCriticality, field LineCount;
+    action startProcessing affects field Status, field StatusCriticality,
+                                   permissions ( action startProcessing, action Edit );
+  }
+
+  mapping for zprb_xu
+    {
+      UploadUUID         = upload_uuid;
+      Description        = description;
+      FileName           = file_name;
+      MimeType           = mime_type;
+      Attachment         = attachment;
+      Status             = status;
+      StatusCriticality  = status_criticality;
+      LineCount          = line_count;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}
+
+define behavior for ZR_PRB_XlsLine alias Line
+persistent table zprb_xl
+draft table zprb_xl_d
+etag master LocalLastChangedAt
+lock dependent by _Upload
+authorization dependent by _Upload
+{
+  field ( numbering : managed, readonly ) LineUUID;
+  field ( readonly ) UploadUUID, LineNumber, LocalLastChangedAt;
+
+  update;
+  delete;
+
+  association _Upload { with draft; }
+
+  mapping for zprb_xl
+    {
+      LineUUID           = line_uuid;
+      UploadUUID         = upload_uuid;
+      LineNumber         = line_number;
+      EquipmentID        = equipment_id;
+      EquipmentCategory  = equipment_category;
+      SerialNumber       = serial_number;
+      InstallLocation    = install_location;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}

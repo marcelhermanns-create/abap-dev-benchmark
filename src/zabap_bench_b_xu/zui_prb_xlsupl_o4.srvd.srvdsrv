@@ -1,0 +1,9 @@
+@EndUserText.label: 'Excel upload with staging'
+define service ZUI_PRB_XLSUPL_O4 {
+  expose ZC_PRB_XlsUpload        as Upload;
+  expose ZC_PRB_XlsLine          as Line;
+  expose ZI_PRB_XlsStatusVH      as Status;
+  expose ZC_PRC_ProcessedObject  as ProcessedObject;
+  expose ZC_PRC_ProcessedStep    as ProcessedStep;
+  expose ZC_PRC_ProcessedMessage as ProcessedMessage;
+}

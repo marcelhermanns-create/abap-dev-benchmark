@@ -1,0 +1,62 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: MSAG/ZPRB_XLS/STEXT, maxlen=60
+msgid "Excel upload"
+msgstr "Excel-Upload"
+
+#: MESS/ZPRB_XLS 001/TEXT, maxlen=73
+msgid "Equipment &1:"
+msgstr "Equipment &1:"
+
+#: MESS/ZPRB_XLS 002/TEXT, maxlen=73
+msgid "Row data of equipment &1 validated"
+msgstr "Zeilendaten von Equipment &1 geprüft"
+
+#: MESS/ZPRB_XLS 003/TEXT, maxlen=73
+msgid "Equipment category is missing"
+msgstr "Equipmentkategorie fehlt"
+
+#: MESS/ZPRB_XLS 004/TEXT, maxlen=73
+msgid "Row data of equipment &1 could not be validated"
+msgstr "Zeilendaten von Equipment &1 konnten nicht geprüft werden"
+
+#: MESS/ZPRB_XLS 005/TEXT, maxlen=73
+msgid "Equipment &1 created (simulated)"
+msgstr "Equipment &1 angelegt (simuliert)"
+
+#: MESS/ZPRB_XLS 006/TEXT, maxlen=73
+msgid "Equipment &1 needs no installation"
+msgstr "Equipment &1 muss nicht eingebaut werden"
+
+#: MESS/ZPRB_XLS 007/TEXT, maxlen=73
+msgid "Equipment &1 is to be installed at &2"
+msgstr "Equipment &1 wird in &2 eingebaut"
+
+#: MESS/ZPRB_XLS 008/TEXT, maxlen=73
+msgid "Equipment &1 installed at &2 (simulated)"
+msgstr "Equipment &1 in &2 eingebaut (simuliert)"
+
+#: MESS/ZPRB_XLS 010/TEXT, maxlen=73
+msgid "File could not be read as XLSX: &1"
+msgstr "Datei konnte nicht als XLSX gelesen werden: &1"
+
+#: MESS/ZPRB_XLS 011/TEXT, maxlen=73
+msgid "File contains no data rows (row 1 is the header)"
+msgstr "Datei enthält keine Datenzeilen (Zeile 1 ist die Überschrift)"
+
+#: MESS/ZPRB_XLS 012/TEXT, maxlen=73
+msgid "&1 rows read from file &2"
+msgstr "&1 Zeilen aus Datei &2 gelesen"
+
+#: MESS/ZPRB_XLS 013/TEXT, maxlen=73
+msgid "Processing of &1 rows started"
+msgstr "Verarbeitung von &1 Zeilen gestartet"
+
+#: MESS/ZPRB_XLS 014/TEXT, maxlen=73
+msgid "Equipment ID is missing"
+msgstr "Equipment-ID fehlt"

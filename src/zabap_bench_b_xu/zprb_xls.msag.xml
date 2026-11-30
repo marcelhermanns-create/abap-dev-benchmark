@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZPRB_XLS</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Excel upload</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Equipment &amp;1:</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Row data of equipment &amp;1 validated</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Equipment category is missing</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Row data of equipment &amp;1 could not be validated</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Equipment &amp;1 created (simulated)</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Equipment &amp;1 needs no installation</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Equipment &amp;1 is to be installed at &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Equipment &amp;1 installed at &amp;2 (simulated)</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>File could not be read as XLSX: &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>File contains no data rows (row 1 is the header)</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>&amp;1 rows read from file &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>Processing of &amp;1 rows started</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_XLS</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Equipment ID is missing</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

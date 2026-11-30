@@ -1,0 +1,11 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZPRB_XU"
+    ],
+    "ASSOCIATED": [
+      "ZI_PRB_XLSSTATUSVH",
+      "ZR_PRB_XLSLINE"
+    ]
+  }
+}

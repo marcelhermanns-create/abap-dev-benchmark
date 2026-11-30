@@ -1,0 +1,70 @@
+@Metadata.layer: #PARTNER
+@UI.headerInfo: {
+    typeName: 'Excel Upload',
+    typeNamePlural: 'Excel Uploads',
+    title: { type: #STANDARD, value: 'Description' },
+    description: { type: #STANDARD, value: 'FileName' }
+}
+@UI.presentationVariant: [ { sortOrder: [ { by: 'CreatedAt', direction: #DESC } ] } ]
+
+annotate entity ZC_PRB_XlsUpload with
+{
+  @UI.facet: [ { id: 'Upload', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+                 label: 'Upload', position: 10 },
+               { id: 'Lines',  purpose: #STANDARD, type: #LINEITEM_REFERENCE,
+                 label: 'Staging Lines', position: 20, targetElement: '_Line' } ]
+  @UI.hidden: true
+  UploadUUID;
+
+  @EndUserText.label: 'Description'
+  @UI: { lineItem:       [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'startProcessing', label: 'Start Processing', position: 10 } ],
+         identification: [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'startProcessing', label: 'Start Processing', position: 10 } ],
+         selectionField: [ { position: 10 } ] }
+  Description;
+
+  @EndUserText.label: 'File'
+  @UI: { lineItem: [ { position: 20 } ], identification: [ { position: 20 } ] }
+  Attachment;
+
+  @UI.hidden: true
+  MimeType;
+
+  @EndUserText.label: 'File Name'
+  @UI: { lineItem: [ { position: 30 } ] }
+  FileName;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem:       [ { position: 40, criticality: 'StatusCriticality' } ],
+         identification: [ { position: 40, criticality: 'StatusCriticality' } ],
+         selectionField: [ { position: 20 } ] }
+  Status;
+
+  @UI.hidden: true
+  StatusText;
+
+  @UI.hidden: true
+  StatusCriticality;
+
+  @EndUserText.label: 'Lines'
+  @UI: { lineItem: [ { position: 50 } ], identification: [ { position: 50 } ] }
+  LineCount;
+
+  @EndUserText.label: 'Created By'
+  @UI: { lineItem: [ { position: 60 } ] }
+  CreatedBy;
+
+  @EndUserText.label: 'Created At'
+  @UI: { lineItem: [ { position: 70 } ] }
+  CreatedAt;
+
+  @UI.hidden: true
+  LocalLastChangedBy;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  LastChangedAt;
+}
