@@ -44,3 +44,7 @@ without changing behavior; needs the package in ZLOCAL (coordinator / installer 
 | ZPRB_DEPL_APP_XLS | ENHO | inactive: BAdI ZAIK_FIORI_APP_DEPLOYMENT "not permitted" |
 
 Translations: installer reports "17 translation file(s) differ - not importable here" (follow-up of the cancelled activation; AC7 not verified).
+
+## Section 2 (after blocker fix b1c0efd: packages in ZLOCAL)
+
+- Start section 2: 1796081150

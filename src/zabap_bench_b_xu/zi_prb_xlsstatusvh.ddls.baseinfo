@@ -1,10 +1,7 @@
 {
   "BASEINFO": {
     "FROM": [
-      "DDCDS_CUSTOMER_DOMAIN_VALUE"
-    ],
-    "ASSOCIATED": [
-      "DDCDS_CUSTOMER_DOMAIN_VALUE_T"
+      "ZI_PRC_DOMAINVALUES"
     ]
   }
 }
