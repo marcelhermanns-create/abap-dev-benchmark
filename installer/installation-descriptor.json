@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
   "rootPackage": "ZABAP_BENCH_B_ALL",
+  "manualContent": {
+    "abapCloud": "ZABAP_BENCH_B_MANUAL",
+    "standardAbap": "ZABAP_BENCH_B_MANUAL_NAC"
+  },
   "packages": [
     { "name": "ZABAP_BENCH_B", "parent": "ZABAP_BENCH_B_ALL", "languageVersion": "abapCloud", "description": "Benchmark variant B (off-stack)" },
     { "name": "ZABAP_BENCH_B_XU", "parent": "ZABAP_BENCH_B", "languageVersion": "abapCloud", "description": "Benchmark B: Excel upload with staging (ABAP-PRC)" },
