@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "rootPackage": "ZABAP_BENCH_B_ALL",
+  "packages": [
+    { "name": "ZABAP_BENCH_B_XU", "parent": "ZABAP_BENCH_B", "languageVersion": "abapCloud", "description": "Benchmark B: Excel upload with staging (ABAP-PRC)" },
+    { "name": "ZABAP_BENCH_B_WF", "parent": "ZABAP_BENCH_B", "languageVersion": "abapCloud", "description": "Benchmark B: Workflow integration (ABAP-PRC)" },
+    { "name": "ZABAP_BENCH_B_EE", "parent": "ZABAP_BENCH_B", "languageVersion": "abapCloud", "description": "Benchmark B: External event (ABAP-PRC)" }
+  ],
+  "repositories": [
+    { "name": "Benchmark B", "url": "https://github.com/marcelhermanns-create/abap-dev-benchmark",
+      "package": "ZABAP_BENCH_B", "optional": false, "dependsOn": [],
+      "description": "Benchmark variant B (off-stack). Requires ABAP-PRC core and demos." }
+  ]
+}

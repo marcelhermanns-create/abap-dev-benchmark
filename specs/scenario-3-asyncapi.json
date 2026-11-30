@@ -1,0 +1,56 @@
+{
+  "asyncapi": "2.0.0",
+  "info": {
+    "title": "ABAP-PRC Demo - Equipment assignment requests",
+    "version": "1.0.0",
+    "description": "External event that asks the ABAP Processing Center to assign an equipment to the next free service contract item."
+  },
+  "defaultContentType": "application/json",
+  "channels": {
+    "brandeis/prcdemo/equipment/AssignmentRequested/v1": {
+      "subscribe": {
+        "message": {
+          "$ref": "#/components/messages/brandeis_prcdemo_equipment_AssignmentRequested_v1"
+        }
+      }
+    }
+  },
+  "components": {
+    "messages": {
+      "brandeis_prcdemo_equipment_AssignmentRequested_v1": {
+        "name": "brandeis.prcdemo.equipment.AssignmentRequested.v1",
+        "title": "Equipment assignment requested",
+        "summary": "An external system requests the assignment of an equipment to a service contract.",
+        "headers": {
+          "$ref": "#/components/schemas/CloudEventContext.v1"
+        },
+        "payload": {
+          "$ref": "#/components/schemas/AssignmentRequested.v1"
+        }
+      }
+    },
+    "schemas": {
+      "AssignmentRequested.v1": {
+        "type": "object",
+        "properties": {
+          "equipmentId": { "type": "string", "maxLength": 10, "description": "ID of the equipment to assign" },
+          "requestedBy": { "type": "string", "maxLength": 40, "description": "User or system that requested the assignment" },
+          "comment":     { "type": "string", "maxLength": 255, "description": "Free text" }
+        },
+        "required": ["equipmentId"]
+      },
+      "CloudEventContext.v1": {
+        "type": "object",
+        "properties": {
+          "specversion":     { "type": "string", "const": "1.0" },
+          "type":            { "type": "string", "const": "brandeis.prcdemo.equipment.AssignmentRequested.v1" },
+          "source":          { "type": "string", "format": "uri-reference" },
+          "id":              { "type": "string" },
+          "time":            { "type": "string", "format": "date-time" },
+          "datacontenttype": { "type": "string" }
+        },
+        "required": ["specversion", "type", "source", "id"]
+      }
+    }
+  }
+}
