@@ -1,0 +1,27 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_PRB_WF_ApprovalReq alias ApprovalRequest
+{
+  use create;
+  use update;
+  use delete;
+
+  use action approve;
+  use action reject;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+
+  side effects
+  {
+    action approve affects field Status, field StatusText, field StatusCriticality, field DecidedBy, field DecidedAt,
+                           entity _ProcessedObject, permissions ( action approve, action reject );
+    action reject  affects field Status, field StatusText, field StatusCriticality, field DecidedBy, field DecidedAt,
+                           entity _ProcessedObject, permissions ( action approve, action reject );
+  }
+}

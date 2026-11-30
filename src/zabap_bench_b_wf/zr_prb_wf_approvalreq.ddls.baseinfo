@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZPRB_WFRQ"
+    ],
+    "ASSOCIATED": [
+      "ZR_PRC_PROCESSEDOBJECTTP"
+    ]
+  }
+}

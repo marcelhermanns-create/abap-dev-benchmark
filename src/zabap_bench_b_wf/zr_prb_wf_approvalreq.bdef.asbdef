@@ -1,0 +1,55 @@
+managed implementation in class zbp_r_prb_wf_approvalreq unique;
+strict ( 2 );
+with draft;
+
+// Approval inbox for equipment assignments. The save only registers PRC processes:
+// opening the approval and carrying out the decision run after the RAP commit.
+define behavior for ZR_PRB_WF_ApprovalReq alias ApprovalRequest
+persistent table zprb_wfrq
+draft table zprb_wfrq_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+with additional save and cleanup
+{
+  field ( numbering : managed, readonly ) RequestUUID;
+  field ( readonly ) Status, StatusText, StatusCriticality, DecidedBy, DecidedAt,
+                     LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) EquipmentId, Approver;
+
+  create;
+  update;
+  delete;
+
+  // Status N and the current user as default approver
+  determination setInitialValues on modify { create; }
+  validation validateEquipment on save { create; field EquipmentId; }
+
+  // Approver only, status Pending, active instance. Remembered, registered in the save.
+  action ( features : instance ) approve result [1] $self;
+  action ( features : instance ) reject result [1] $self;
+  // Called by the PRC step that opens the approval - not exposed in the projection
+  action ( features : instance ) markPending result [1] $self;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare { validation validateEquipment; }
+
+  mapping for zprb_wfrq
+    {
+      RequestUUID        = request_uuid;
+      EquipmentId        = equipment_id;
+      Approver           = approver;
+      RequestNote        = request_note;
+      Status             = status;
+      DecidedBy          = decided_by;
+      DecidedAt          = decided_at;
+      LocalCreatedBy     = local_created_by;
+      LocalCreatedAt     = local_created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}

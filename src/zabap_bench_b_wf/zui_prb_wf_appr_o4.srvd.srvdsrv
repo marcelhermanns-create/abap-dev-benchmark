@@ -1,0 +1,7 @@
+@EndUserText.label: 'Approval Requests'
+define service ZUI_PRB_WF_APPR_O4 {
+  expose ZC_PRB_WF_ApprovalReq   as ApprovalRequest;
+  expose ZC_PRC_ProcessedObject  as ProcessedObject;
+  expose ZC_PRC_ProcessedStep    as ProcessedStep;
+  expose ZC_PRC_ProcessedMessage as ProcessedMessage;
+}

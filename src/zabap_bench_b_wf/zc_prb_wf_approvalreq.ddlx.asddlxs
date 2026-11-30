@@ -1,0 +1,62 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: { typeName: 'Approval Request', typeNamePlural: 'Approval Requests',
+                  title: { value: 'EquipmentId' }, description: { value: 'StatusText' } }
+annotate entity ZC_PRB_WF_ApprovalReq with
+{
+  @UI.facet: [ { id: 'Request',    purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+                 label: 'Request', position: 10 },
+               { id: 'Processing', purpose: #STANDARD, type: #LINEITEM_REFERENCE,
+                 label: 'Processing (ABAP-PRC)', position: 20, targetElement: '_ProcessedObject' } ]
+  @UI.hidden: true
+  RequestUUID;
+
+  @EndUserText.label: 'Equipment'
+  @UI: { lineItem:       [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'approve', label: 'Approve', inline: true, position: 80 },
+                           { type: #FOR_ACTION, dataAction: 'reject',  label: 'Reject',  inline: true, position: 90 } ],
+         identification: [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'approve', label: 'Approve' },
+                           { type: #FOR_ACTION, dataAction: 'reject',  label: 'Reject' } ],
+         selectionField: [ { position: 10 } ] }
+  EquipmentId;
+
+  @EndUserText.label: 'Approver'
+  @UI: { lineItem: [ { position: 20 } ], identification: [ { position: 20 } ], selectionField: [ { position: 20 } ] }
+  Approver;
+
+  @EndUserText.label: 'Note'
+  @UI: { lineItem: [ { position: 30 } ], identification: [ { position: 30 } ] }
+  RequestNote;
+
+  @EndUserText.label: 'Status'
+  @UI: { lineItem:       [ { position: 40, criticality: 'StatusCriticality', criticalityRepresentation: #WITH_ICON } ],
+         identification: [ { position: 40, criticality: 'StatusCriticality', criticalityRepresentation: #WITH_ICON } ],
+         selectionField: [ { position: 30 } ] }
+  Status;
+
+  @UI.hidden: true
+  StatusText;
+  @UI.hidden: true
+  StatusCriticality;
+
+  @EndUserText.label: 'Decided By'
+  @UI: { lineItem: [ { position: 50 } ], identification: [ { position: 50 } ] }
+  DecidedBy;
+
+  @EndUserText.label: 'Decided At'
+  @UI: { lineItem: [ { position: 60 } ], identification: [ { position: 60 } ] }
+  DecidedAt;
+
+  @EndUserText.label: 'Requested By'
+  @UI: { lineItem: [ { position: 70 } ], identification: [ { position: 70 } ] }
+  LocalCreatedBy;
+
+  @UI.hidden: true
+  LocalCreatedAt;
+  @UI.hidden: true
+  LocalLastChangedBy;
+  @UI.hidden: true
+  LocalLastChangedAt;
+  @UI.hidden: true
+  LastChangedAt;
+}

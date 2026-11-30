@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZPRB_WF</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Benchmark: Workflow approval scenario</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Equipment &amp;1:</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Approval of equipment &amp;1 requested from &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Approval of equipment &amp;1 could not be requested</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Equipment &amp;1 assigned to service contract &amp;2, item &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Assignment of equipment &amp;1 rejected by &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Equipment &amp;1 could not be assigned to a service contract</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>No free item in an open or in-process service contract</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Service contract &amp;1 is locked - the assignment will be retried</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Approval request for equipment &amp;1 not found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Approval request for equipment &amp;1 is not decided yet</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Equipment &amp;1 does not exist</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Equipment &amp;1 approved - the assignment is processed by ABAP-PRC</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPRB_WF</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>Equipment &amp;1 rejected</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

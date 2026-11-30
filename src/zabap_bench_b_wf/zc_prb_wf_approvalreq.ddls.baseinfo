@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZR_PRB_WF_APPROVALREQ"
+    ],
+    "ASSOCIATED": [
+      "ZC_PRC_PROCESSEDOBJECT"
+    ]
+  }
+}
