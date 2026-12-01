@@ -39,14 +39,19 @@ everything lands in the request `P_TRKORR`; the repository is the complete state
 installable in another system). On-stack would need extra steps for each of these.
 
 **Setup and kit findings (off-stack only, all fixed for the benchmark):**
-1. A repository package without a parent in the descriptor is created in component `HOME`; ABAP Cloud
-   then refuses the PRC objects from `ZLOCAL` ("use of … not permitted"). Fix: descriptor lists the
-   repository package with parent = root. Kit could default the parent to the root package.
+1. The repository packages end up in component `HOME` without parent; ABAP Cloud then refuses the PRC
+   objects from `ZLOCAL` ("use of … not permitted"). Root cause (confirmed 2026-12-01): the kit creates
+   the packages correctly (parent, `ZLOCAL`), but the abapGit pull deserializes `package.devc.xml` when
+   it differs from the system (e.g. the short text) and resets parent and component. The kit does not
+   detect this afterwards. Workaround: set parent/component via the package API, then pull again.
 2. Without `P_TRKORR` the kit reports a misleading "already exists in the buffer" for packages with
    change recording.
 3. Without `manualContent` in the descriptor the SU24 objects (G4BA/SUSH) of an app stay in the
    repository tree; the next pull tries to delete them and aborts the whole pull. Kit could refuse to run
    (or warn early) when `manualContent` is missing and the repository contains service bindings.
+4. The kit reads the descriptor from raw.githubusercontent.com, which is cached for a few minutes. A run
+   right after a push used the old descriptor and installed into the old packages. Workaround: pass the
+   descriptor in `P_DESC`.
 
 **Spec errors on 758 found by both variants** (same minimal fix in A and B): `condense( ) IS INITIAL`;
 `cl_system_uuid=>convert_uuid_c36_static` has no RETURNING parameter; `TYPE TABLE FOR READ IMPORT` in a
