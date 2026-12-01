@@ -3,7 +3,7 @@
  <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
   <asx:values>
    <DEVC>
-    <CTEXT>Benchmark B: Workflow integration (ABAP-PRC)</CTEXT>
+    <CTEXT>ABAP-PRC pending demo: Workflow integration</CTEXT>
     <PACKKIND>5</PACKKIND>
    </DEVC>
   </asx:values>

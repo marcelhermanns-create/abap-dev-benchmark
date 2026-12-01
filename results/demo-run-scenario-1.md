@@ -1,6 +1,6 @@
 # Demo run – Scenario 1 (approval before equipment assignment, variant B)
 
-System: S/4HANA 2023 (A4H, client 001). Objects: package `ZABAP_BENCH_B_WF`, prefix `PRB`,
+System: S/4HANA 2023 (A4H, client 001). Objects: package `ZABAP_PRC_PENDING_WORKFLOW`, prefix `PRB`,
 PRC processes `PRB_WF_REQUEST_APPROVAL` and `PRB_WF_DECISION`. Spec: `specs/scenario-1-workflow.md`.
 
 The approval step is a RAP approval inbox, not SAP Business Workflow (spec section 9).

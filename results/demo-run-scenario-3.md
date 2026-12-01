@@ -1,6 +1,6 @@
 # Demo run – Scenario 3: external event → ABAP-PRC (variant B, system 2023)
 
-Objects (package `ZABAP_BENCH_B_EE`): `ZPRB_EE`, `ZIF_PRB_EE_EVENT`, `ZCL_PRB_EE_ASSIGN_PROC`,
+Objects (package `ZABAP_PRC_PENDING_EXT_EVENT`): `ZPRB_EE`, `ZIF_PRB_EE_EVENT`, `ZCL_PRB_EE_ASSIGN_PROC`,
 `ZCL_PRB_EE_INBOUND`, `ZCL_PRB_EE_SIMULATE`. Process name: `PRB_EXT_EQUI_ASSIGN`.
 
 Flow: `ZCL_PRB_EE_SIMULATE` builds two CloudEvents (JSON) → `ZCL_PRB_EE_INBOUND->handle_json`
@@ -56,7 +56,7 @@ which called `ZCL_PRB_EE_SIMULATE->if_oo_adt_classrun~main` with a local console
 | Duplicate: same CloudEvent ID again → `D`, no new object | yes | checked |
 | Self-healing: equipment `EXT0000001` created via EML, `resumeProcessing` (same action as the Resume button) → FINISHED, header `ZPRB_EE/001` "… 3000000008, item 900" | yes | checked |
 | Both objects visible in `ZC_PRC_ProcessedObjectTP` (projection of the Processed Objects app) with state, message and payload | yes | checked (SQL on the view) |
-| Package unit tests `ZABAP_BENCH_B_EE`: 8/8 green | yes | checked |
+| Package unit tests `ZABAP_PRC_PENDING_EXT_EVENT`: 8/8 green | yes | checked |
 | Fiori UI itself (launchpad tile, list, Resume button, navigation link to the equipment) | – | **not checked** (no browser session) |
 | Retry job picks up the failed object automatically | – | **not checked** – no retry job scheduled on 2023 |
 | Event consumption model / real broker (spec section 9) | – | not checked, out of scope |

@@ -3,7 +3,7 @@
  <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
   <asx:values>
    <DEVC>
-    <CTEXT>Benchmark B: Excel upload with staging (ABAP-PRC)</CTEXT>
+    <CTEXT>ABAP-PRC pending demo: Excel upload with staging</CTEXT>
     <PACKKIND>5</PACKKIND>
    </DEVC>
   </asx:values>

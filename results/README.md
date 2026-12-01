@@ -66,3 +66,9 @@ METHODS statement. ARC-1 cannot write translations (logon language) – German t
 How to start them and where to see the result: [demo-run-scenario-1.md](demo-run-scenario-1.md),
 [demo-run-scenario-2.md](demo-run-scenario-2.md), [demo-run-scenario-3.md](demo-run-scenario-3.md).
 Result view: ABAP-PRC app *Processed Objects* (`#ABAP_PRC_ProcessedObject-show`).
+
+**Packages since 2026-12-01.** The variant B demos were moved out of the benchmark packages: the kit
+uninstalled `ZABAP_BENCH_B_*` and installed the same sources into root `ZABAP_PRC_PENDING`
+(repository package `ZABAP_PRC_PENDING_DEMO`, subpackages `ZABAP_PRC_PENDING_WORKFLOW`,
+`_XLSX_UPLOAD`, `_EXT_EVENT`; manual content `ZABAP_PRC_PENDING_MANUAL`). They stay outside the
+ABAP-PRC demo package `ZABAP_PROCESSING_CENTER_DEMO` until adopted. Run logs keep the old names.

@@ -1,6 +1,6 @@
 # Demo run – Scenario 2 (Excel upload with staging, variant B)
 
-System: S/4HANA 2023 (A4H, client 001). Objects: package `ZABAP_BENCH_B_XU`, prefix `PRB`,
+System: S/4HANA 2023 (A4H, client 001). Objects: package `ZABAP_PRC_PENDING_XLSX_UPLOAD`, prefix `PRB`,
 PRC process `PRB_XLS_EQUI`. Spec: `specs/scenario-2-excel-staging.md`.
 
 ## Prerequisites
