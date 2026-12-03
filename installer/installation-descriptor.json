@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "rootPackage": "ZABAP_PRC_PENDING",
-  "manualContent": {
+  "fioriAuthContent": {
     "abapCloud": "ZABAP_PRC_PENDING_MANUAL",
     "standardAbap": "ZABAP_PRC_PENDING_MANUAL_NAC"
   },
