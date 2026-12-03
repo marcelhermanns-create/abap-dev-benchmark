@@ -15,5 +15,14 @@
     { "name": "Pending demos", "url": "https://github.com/marcelhermanns-create/abap-dev-benchmark",
       "package": "ZABAP_PRC_PENDING_DEMO", "optional": false, "dependsOn": [],
       "description": "ABAP-PRC demos not yet in abap-prc-demo. Requires ABAP-PRC core and demos." }
+  ],
+  "apps": [
+    { "serviceBinding": "ZUI_PRB_XLSUPL_O4",
+      "launchpadApp": { "catalog": "ZABAP_PROCESSING_CENTER", "semanticObject": "ABAP_PRC_PRB_XlsUpload", "action": "manage",
+                        "ui5AppId": "abap.bench.prbxlsupl", "bsp": "ZPRBXLSUPL",
+                        "texts": [ { "langu": "E", "title": "Demo: Excel Upload", "subtitle": "Upload and Process" },
+                                   { "langu": "D", "title": "Demo: Excel-Upload", "subtitle": "Hochladen und verarbeiten" } ] },
+      "su24": { "object": "G4BA", "name": "ZUI_PRB_XLSUPL_O4", "authorizations": [
+          { "object": "S_START", "okflag": "X" } ] } }
   ]
 }
