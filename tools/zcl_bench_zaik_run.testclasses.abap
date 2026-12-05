@@ -21,6 +21,9 @@ CLASS ltc_run IMPLEMENTATION.
   METHOD run.
     " Real run of the installer for the benchmark repo (SAFE steps only, no dialog).
     " Always fails on purpose: the message carries the findings summary.
+    " STATUS is the icon of the findings list, not its text (DONE = @5B@, OK = @01@)
+    CONSTANTS: c_done TYPE c LENGTH 4 VALUE '@5B@',
+               c_ok   TYPE c LENGTH 4 VALUE '@01@'.
     DATA lt_issues TYPE tt_issue.
     SUBMIT zaik_install_and_repair
       WITH p_url    = 'https://github.com/marcelhermanns-create/abap-dev-benchmark'
@@ -32,11 +35,11 @@ CLASS ltc_run IMPLEMENTATION.
     COMMIT WORK.
     IMPORT issues = lt_issues FROM MEMORY ID 'ZAIK_INSTALL_AND_REPAIR'.
     DATA(lv_msg) = |ISSUES={ lines( lt_issues ) }|.
-    LOOP AT lt_issues INTO DATA(ls) WHERE status <> 'DONE' AND status <> 'OK'.
+    LOOP AT lt_issues INTO DATA(ls) WHERE status <> c_done AND status <> c_ok.
       lv_msg = |{ lv_msg } \|{ ls-status }/{ ls-kind }/{ ls-category } { ls-object } { ls-obj_name }: { condense( ls-info ) } => { condense( ls-result ) }|.
     ENDLOOP.
     DATA(lv_done) = 0.
-    LOOP AT lt_issues TRANSPORTING NO FIELDS WHERE status = 'DONE'.
+    LOOP AT lt_issues TRANSPORTING NO FIELDS WHERE status = c_done.
       lv_done += 1.
     ENDLOOP.
     lv_msg = |{ lv_msg } \|DONE={ lv_done }|.
